@@ -1,6 +1,6 @@
 (1) Introduction -->
 
-   -- Vue is a front-end JavaScript framework written in JavaScript
+   -- Vue is a JavaScript framework for building user interfaces
  
  (i) Why learn Vue ?
 
@@ -8,18 +8,45 @@
    -- It is able to handle both simple and complex projects.
    -- In normal JavaScript we need to write HOW HTML and JavaScript is connected, but in Vue we simply need to make sure that there IS a connection and let Vue take care of the rest.
    -- It allows for a more efficient development process with a template-based syntax, two-way data binding, and a centralized state management
- 
- (ii) Vue API
+  
+
+ (ii) Single-File Components
+   
+   --  Vue SFC, as the name suggests, encapsulates the component's logic (JavaScript), template (HTML), and styles (CSS) in a single file
+     
+
+ (iii) Vue API
     
    -- There are two different ways to write code in Vue: The Options API and The Composition API(underlying concepts are the same)
     
    --> The Options API
       
-      - 
+      - we define a component's logic using an object of options such as data, methods, and mounted
 
    --> Composition API
       
-      -  logic is written using imported Vue functions instead of using the Vue instance structure that we are used to from Options API
+      - we define a component's logic using imported API functions
+      - use <script setup>.
+      - It is an umbrella term that covers the following APIs:
+
+         --> Reactivity API, e.g. ref() and reactive(), that allows us to directly create reactive state, computed state, and watchers.
+
+         --> Lifecycle Hooks, e.g. onMounted() and onUnmounted(), that allow us to programmatically hook into the component lifecycle.
+
+         --> Dependency Injection, i.e. provide() and inject(), that allow us to leverage Vue's dependency injection system while using Reactivity APIs.
+
+
+
+ (iv) Which to Choose?
+  
+    - The Options API is centered around the concept of a "component instance" (this as seen in the example), which typically aligns better with a class-based mental model for users coming from OOP language backgrounds. It is also more beginner-friendly by abstracting away the reactivity details and enforcing code organization via option groups.
+    - The Composition API is centered around declaring reactive state variables directly in a function scope and composing state from multiple functions together to handle complexity. It is more free-form and requires an understanding of how reactivity works in Vue to be used effectively. In return, its flexibility enables more powerful patterns for organizing and reusing logic
+     --> For production use:
+
+     - Go with Options API if you are not using build tools, or plan to use Vue primarily in low-complexity scenarios, e.g. progressive enhancement.
+
+     - Go with Composition API + Single-File Components if you plan to build full applications with Vue.
+
 
 
 
