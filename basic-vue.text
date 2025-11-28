@@ -1,0 +1,52 @@
+(1) Introduction -->
+
+   -- Vue is a front-end JavaScript framework written in JavaScript
+ 
+ (i) Why learn Vue ?
+
+   -- It is simple and easy to use.
+   -- It is able to handle both simple and complex projects.
+   -- In normal JavaScript we need to write HOW HTML and JavaScript is connected, but in Vue we simply need to make sure that there IS a connection and let Vue take care of the rest.
+   -- It allows for a more efficient development process with a template-based syntax, two-way data binding, and a centralized state management
+ 
+ (ii) Vue API
+    
+   -- There are two different ways to write code in Vue: The Options API and The Composition API(underlying concepts are the same)
+    
+   --> The Options API
+      
+      - 
+
+   --> Composition API
+      
+      -  logic is written using imported Vue functions instead of using the Vue instance structure that we are used to from Options API
+
+
+
+(2) Suspense ==>
+
+   -- Suspense in Vue.js is a built-in component designed to manage asynchronous dependencies within a component tree, primarily for improving the user experience during loading states..
+   --<Suspense> is a built-in Vue 3 component that helps you handle:
+      - Async components
+      - Components that wait for data
+      - Loading states
+   -- It shows a fallback (loading UI) while your component is waiting for something (like API data), and shows the real component after it’s ready
+
+   (i)Why is <Suspense> useful?
+
+     -- You don’t need to manually use loading.value = true.
+   -- In the component tree there are multiple nested components whose rendering depends on some async resource to be resolved first. Without <Suspense>, each of them will need to handle its own loading / error and loaded states
+   -- The <Suspense> component gives us the ability to display top-level loading / error states while we wait on these nested async dependencies to be resolved.
+   -- There are two types of async dependencies that <Suspense> can wait on:
+
+   --> (i) Components with an {  async setup()  } hook. 
+       -- This includes components using <script setup> with top-level await expressions.
+
+   --> (ii) Async Components.
+       -- If using <script setup>, the presence of top-level await expressions automatically makes the component an async dependency
+       
+      Events​ -->
+       -- The <Suspense> component emits 3 events: pending, resolve and fallback. The pending event occurs when entering a pending state. The resolve event is emitted when new content has finished resolving in the default slot. The fallback event is fired when the contents of the fallback slot are shown.
+       -- The events could be used, for example, to show a loading indicator in front of the old DOM while new components are loading.
+
+   
